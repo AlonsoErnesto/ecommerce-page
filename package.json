@@ -3,10 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "bun run next dev --turbo",
+    "build": "bun run next build",
+    "start": "bun run next start",
+    "lint": "bun run eslint . --max-warnings=0",
+    "lint:fix": "bun run eslint . --fix",
+    "type-check": "bun run tsc --noEmit",
+    "clean": "bun run rm -rf .next node_modules && bun install",
+    "analyze": "ANALYZE=true bun run next build",
+    "bundle-check": "bun run scripts/bundle-check.ts",
+    "build:analyze": "ANALYZE=true bun run next build",
+    "deps:size": "du -sh node_modules/* | sort -hr | head -20",
+    "format": "bunx prettier . --write",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.0.10",
@@ -14,13 +23,27 @@
     "react-dom": "19.2.1"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^16.0.10",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.10",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "eslint-plugin-react-refresh": "0.4.24",
+    "eslint-plugin-simple-import-sort": "12.1.1",
+    "eslint-plugin-sonarjs": "3.0.5",
+    "eslint-plugin-unicorn": "62.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.7.4",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "prettier-plugin-sort-json": "^4.1.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "webpack-bundle-analyzer": "^5.1.0"
   }
 }

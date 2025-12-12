@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: ['main', 'develop']
+  pull_request:
+    branches: ['main', 'develop']
+
+jobs:
+  ci:
+    name: Complete CI Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # --------------------
+      # 1) TypeScript Type Check
+      # --------------------
+      - name: TypeScript type check
+        run: bun run type-check
+
+      # --------------------
+      # 2) ESLint
+      # --------------------
+      - name: Lint (ESLint)
+        run: bun run lint
+
+      # --------------------
+      # 3) Prettier Check (sin escribir)
+      # --------------------
+      - name: Prettier format check
+        run: bunx prettier --check .
+
+      # --------------------
+      # 4) Next.js Build
+      # --------------------
+      - name: Next.js build
+        run: bun run build
+
+      # --- FUTURE STEPS ---
+      # Aquí luego agregamos:
+      # - Jest (unit)
+      # - Playwright o Cypress (E2E)
+      # --------------------

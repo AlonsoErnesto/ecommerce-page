@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Husky hook: pre-commit
+
+bunx lint-staged
