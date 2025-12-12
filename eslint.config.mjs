@@ -1,15 +1,15 @@
 // eslint.config.mjs
-import { defineConfig, globalIgnores } from 'eslint/config'
 import next from 'eslint-config-next'
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
-import unicorn from 'eslint-plugin-unicorn'
-import sonarjs from 'eslint-plugin-sonarjs'
-import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import prettierConfig from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
-import prettierConfig from 'eslint-config-prettier'
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import sonarjs from 'eslint-plugin-sonarjs'
+import unicorn from 'eslint-plugin-unicorn'
 
 // defineConfig acepta un array de configuraciones en flat format
 export default defineConfig([
@@ -43,8 +43,7 @@ export default defineConfig([
   },
 
   {
-    plugins: {
-    },
+    plugins: {},
   },
 
   // React hooks y refresh
@@ -71,5 +70,11 @@ export default defineConfig([
     'dist/**',
     'node_modules/**',
     'next-env.d.ts',
+    'lib/**',
+    'public/**',
+    'styles/**',
+    'eslint.config.mjs',
+    '.lintstagedrc.mjs',
+    '.husky',
   ]),
 ])

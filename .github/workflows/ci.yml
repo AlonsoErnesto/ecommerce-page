@@ -46,9 +46,3 @@ jobs:
       # --------------------
       - name: Next.js build
         run: bun run build
-
-      # --- FUTURE STEPS ---
-      # Aquí luego agregamos:
-      # - Jest (unit)
-      # - Playwright o Cypress (E2E)
-      # --------------------

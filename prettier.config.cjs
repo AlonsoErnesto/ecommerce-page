@@ -6,8 +6,5 @@ module.exports = {
   arrowParens: 'always',
   printWidth: 100,
   tabWidth: 2,
-  plugins: [
-    'prettier-plugin-tailwindcss',
-    'prettier-plugin-organize-imports',
-  ],
+  plugins: ['prettier-plugin-tailwindcss', 'prettier-plugin-organize-imports'],
 }
