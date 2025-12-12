@@ -2,7 +2,6 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 echo "🔍 Running pre-push checks…"
-bun run type-check &&
 bun run lint &&
 bunx prettier --check . &&
 bun run build ||

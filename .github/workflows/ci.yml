@@ -23,26 +23,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # --------------------
-      # 1) TypeScript Type Check
-      # --------------------
-      - name: TypeScript type check
-        run: bun run type-check
-
-      # --------------------
-      # 2) ESLint
-      # --------------------
       - name: Lint (ESLint)
         run: bun run lint
 
-      # --------------------
-      # 3) Prettier Check (sin escribir)
-      # --------------------
       - name: Prettier format check
         run: bunx prettier --check .
 
-      # --------------------
-      # 4) Next.js Build
-      # --------------------
       - name: Next.js build
         run: bun run build

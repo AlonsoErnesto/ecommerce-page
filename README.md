@@ -10,10 +10,6 @@ bun run dev
 
 bun run analyze
 
-# Type checking
-
-bun run type-check
-
 # Limpieza completa
 
 bun run clean
@@ -31,7 +27,6 @@ bun install --frozen-lockfile
 
 # 2. corridas rápidas
 
-bun run type-check # TypeScript
 bun run lint # ESLint
 bunx prettier --check . # formato
 

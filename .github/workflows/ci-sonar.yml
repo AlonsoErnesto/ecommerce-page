@@ -22,10 +22,6 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      # Type checking — SonarCloud analiza esto también
-      - name: Type Check
-        run: bun run type-check
-
       # Lint antes del análisis
       - name: Lint
         run: bun run lint
