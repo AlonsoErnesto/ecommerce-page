@@ -2,24 +2,10 @@
 
 bun install
 
-# Desarrollo con Turbo
-
-bun run dev
-
-# Análisis de bundle
-
-bun run analyze
-
-# Limpieza completa
-
-bun run clean
-
 # Instalación de dependencias específicas
 
 bun add @next/bundle-analyzer --dev
 bun add sharp # Para optimización de imágenes en producción
-
-# 2. CI local:
 
 # 1. instalá lo mismo que usará el CI
 

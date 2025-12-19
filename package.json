@@ -14,14 +14,19 @@
     "build:analyze": "ANALYZE=true bun run next build",
     "deps:size": "du -sh node_modules/* | sort -hr | head -20",
     "format": "bunx prettier . --write",
-    "test:watch": "jest --watch",
+    "format:check": "bunx prettier . --check",
+    "check": "bun run lint && bun run build && bun run format:check && bun run test",
+    "test:unit": "jest",
     "test:coverage": "jest --coverage",
+    "test": "bun run test:e2e && bun run test:ct",
     "test:e2e": "playwright test -c playwright.config.ts",
     "test:ct": "playwright test -c playwright-ct.config.ts",
-    "test": "bun run test:e2e && bun run test:ct",
     "test:ui": "playwright test --ui"
   },
   "dependencies": {
+    "@headlessui/react": "^2.2.9",
+    "framer-motion": "^12.23.26",
+    "lucide-react": "^0.561.0",
     "next": "16.0.10",
     "react": "19.2.1",
     "react-dom": "19.2.1"

@@ -76,5 +76,7 @@ export default defineConfig([
     'eslint.config.mjs',
     '.lintstagedrc.mjs',
     '.husky',
+    'playwright/.cache/**',
+    'test-results/**',
   ]),
 ])
