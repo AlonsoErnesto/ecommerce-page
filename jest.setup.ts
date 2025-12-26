@@ -19,3 +19,10 @@ jest.mock('next/headers', () => ({
     get: jest.fn(),
   }),
 }))
+
+// ResizeObserver Mock
+globalThis.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}

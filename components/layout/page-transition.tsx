@@ -15,6 +15,7 @@ export const PageTransition = ({ children }: PageTransitionProperties) => {
         duration: 0.5,
         ease: [0.4, 0, 0.2, 1],
       }}
+      className="relative pl-20 mx-10 max-sm:mx-5 max-md:pl-0"
     >
       {children}
     </motion.main>

@@ -5,7 +5,8 @@ const config: Config = {
   testEnvironment: 'jsdom',
 
   // Donde vivirá nuestros tests
-  testMatch: ['**/__tests__/**/*.test.ts?(x)', '**/?(*.)+(spec|test).ts?(x)'],
+  testMatch: ['**/__tests__/**/*.test.ts?(x)', '<rootDir>/test/unit/**/*.test.ts?(x)'],
+  testPathIgnorePatterns: ['<rootDir>/test/e2e', '<rootDir>/playwright'],
 
   moduleNameMapper: {
     // Soporte para imports absolutos de Next.js

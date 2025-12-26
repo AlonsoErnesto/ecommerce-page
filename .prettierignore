@@ -6,3 +6,6 @@ bun.lockb
 *.log
 public/*
 coverage
+playwright/*
+playwright-report/*
+prettier.config.cjs
