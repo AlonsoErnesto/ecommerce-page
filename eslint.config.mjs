@@ -2,7 +2,7 @@
 import next from 'eslint-config-next'
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import { defineConfig } from 'eslint/config'
 
 import prettierConfig from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -63,20 +63,23 @@ export default defineConfig([
   prettierConfig,
 
   // Ignora carpetas estándar
-  globalIgnores([
-    '.next/**',
-    'out/**',
-    'build/**',
-    'dist/**',
-    'node_modules/**',
-    'next-env.d.ts',
-    'lib/**',
-    'public/**',
-    'styles/**',
-    'eslint.config.mjs',
-    '.lintstagedrc.mjs',
-    '.husky',
-    'playwright/.cache/**',
-    'test-results/**',
-  ]),
+  // Ignora carpetas estándar
+  {
+    ignores: [
+      '.next/**',
+      'out/**',
+      'build/**',
+      'dist/**',
+      'node_modules/**',
+      'next-env.d.ts',
+      'lib/**',
+      'public/**',
+      'styles/**',
+      'eslint.config.mjs',
+      '.lintstagedrc.mjs',
+      '.husky',
+      'playwright/.cache/**',
+      'test-results/**',
+    ],
+  },
 ])

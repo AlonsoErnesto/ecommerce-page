@@ -1,9 +1,0 @@
-.next/
-node_modules/
-dist/
-build/
-coverage/
-playwright-report/
-test-results/
-playwright/.cache/
-*.min.js
