@@ -4,10 +4,7 @@ module.exports = {
   trailingComma: 'all',
   bracketSpacing: true,
   arrowParens: 'always',
-  printWidth: 100,
+  printWidth: 120,
   tabWidth: 2,
-  plugins: [
-    'prettier-plugin-tailwindcss',
-    'prettier-plugin-organize-imports',
-  ],
+  plugins: ['prettier-plugin-tailwindcss', 'prettier-plugin-organize-imports'],
 }
