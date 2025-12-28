@@ -60,7 +60,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['**/layout.tsx', '**/page.tsx'],
+    files: ['**/*layout.tsx', '**/*page.tsx'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },
