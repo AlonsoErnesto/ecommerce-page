@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 
-import Page from '@/app/(home)/page'
+import Page from '@/app/(protected)/(home)/page'
 
 // Mock child components
 jest.mock('@/sections/home/section-filters-product', () => ({

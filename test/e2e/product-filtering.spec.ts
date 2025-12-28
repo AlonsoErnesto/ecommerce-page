@@ -7,7 +7,7 @@ test.describe('Product Filtering', () => {
 
   test('should filter products by category', async ({ page }) => {
     // Wait for products to load
-    await expect(page.locator('article')).toBeVisible()
+    await expect(page.locator('h3').first()).toBeVisible()
 
     // 1. Open "Main Category" dropdown
     const categoryButton = page.getByTestId('filter-category')

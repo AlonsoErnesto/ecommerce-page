@@ -13,11 +13,11 @@ export default function Home() {
   const { filter, filteredProducts, counts, handleFilterChange } = useProductFilter(PRODUCTS)
 
   return (
-    <main className="container mx-auto flex flex-col gap-10 py-10">
+    <div className="flex flex-col gap-10 py-10 px-4 md:px-10 max-w-7xl mx-auto">
       <SectionQuickPurchase />
       <SectionFiltersProduct currentFilter={filter} onFilterChange={handleFilterChange} counts={counts} />
       <SectionListProduct products={filteredProducts} />
       {/* <SectionCreatePost /> */}
-    </main>
+    </div>
   )
 }

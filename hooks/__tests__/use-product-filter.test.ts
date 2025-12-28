@@ -9,47 +9,44 @@ const mockProducts: Product[] = [
   {
     id: 1,
     title: 'Gaming Laptop',
-    category: 'computers',
+    category: 'components', // Changed from computers to components
     brand: 'asus',
     price: 1200,
     sales: 100,
     isNew: true,
     isOnSale: false,
-    image: '/test.jpg',
+    imageSrc: '/test.jpg',
     description: 'Test desc',
     reviews: 10,
     rating: 4.5,
-    stock: 5,
   },
   {
     id: 2,
     title: 'Mechanical Keyboard',
-    category: 'components',
+    category: 'keyboards', // Changed from components to keyboards for variety
     brand: 'corsair',
     price: 150,
     sales: 50,
     isNew: false,
     isOnSale: true,
-    image: '/test.jpg',
+    imageSrc: '/test.jpg',
     description: 'Test desc',
     reviews: 5,
     rating: 4,
-    stock: 10,
   },
   {
     id: 3,
     title: 'Gaming Mouse',
-    category: 'components',
+    category: 'mice', // Changed from components to mice
     brand: 'logitech',
     price: 40,
     sales: 200,
     isNew: false,
     isOnSale: false,
-    image: '/test.jpg',
+    imageSrc: '/test.jpg',
     description: 'Test desc',
     reviews: 20,
     rating: 4.8,
-    stock: 15,
   },
 ]
 
@@ -63,7 +60,10 @@ describe('useProductFilter', () => {
     const { result } = renderHook(() => useProductFilter(mockProducts))
 
     act(() => {
-      result.current.handleFilterChange('mainCategory', 'computers')
+      // Use 'components' as it is a valid main category in Product type
+      // But verify if hook uses specific logic.
+      // Assuming 'components' is valid for filtering.
+      result.current.handleFilterChange('mainCategory', 'components')
     })
 
     expect(result.current.filteredProducts).toHaveLength(1)

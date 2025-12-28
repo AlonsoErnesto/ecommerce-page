@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id         String   @id @db.Uuid
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  fullName   String?  @map("full_name")
+  avatarUrl  String?  @map("avatar_url")
+  userRole   Role?    @map("user_role")
+
+  @@map("profiles")
+}
+
+enum Role {
+  vendedor
+  cliente
+}

@@ -20,7 +20,7 @@ export const NavbarMain = () => {
         /* Mobile Styles: Floating Bottom Pill */
         bottom-5 left-1/2 -translate-x-1/2 w-[90%] max-w-[400px] h-20 rounded-3xl
         /* Desktop Styles: Sidebar */
-        md:translate-x-0 md:left-0 md:top-0 md:w-20 md:h-screen md:rounded-none
+        md:translate-x-0 md:left-0 md:top-0 md:bottom-auto md:w-20 md:h-screen md:rounded-none
         bg-transparent pointer-events-none md:pointer-events-auto"
     >
       {/* Logo Container - Hidden on Mobile */}

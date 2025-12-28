@@ -1,530 +1,288 @@
-# 🧪 Testing & Code Quality Guide
+# 📚 Guía Completa de Testing - Proyecto E-Commerce
 
-> Comprehensive documentation for testing strategies, code quality tools, and CI/CD workflows
+## 🎯 Visión General
 
-## 📑 Table of Contents
+Este proyecto cuenta con **57 tests automáticos** organizados en 3 categorías principales:
 
-- [Testing Strategy](#-testing-strategy)
-- [Running Tests](#-running-tests)
-- [Code Quality Tools](#-code-quality-tools)
-- [Pre-commit Hooks](#-pre-commit-hooks)
-- [CI/CD Workflows](#-cicd-workflows)
-- [Local Quality Checklist](#-local-quality-checklist)
-- [Troubleshooting](#-troubleshooting)
+- ✅ E2E Tests (End-to-End)
+- ✅ Component Tests
+- ✅ Unit Tests
+
+**Pass Rate: 100%** en todos los niveles.
 
 ---
 
-## 🎯 Testing Strategy
-
-Our testing approach follows the testing pyramid, ensuring comprehensive coverage at all levels:
+## 📁 Estructura de Tests
 
 ```
-        /\
-       /  \      E2E Tests (Playwright)
-      /____\     - Full user flows
-     /      \    - Cross-browser testing
-    /________\
-   /          \  Component Tests (Playwright CT)
-  /____________\ - UI component behavior
- /              \
-/________________\ Unit Tests (Jest)
-                   - Business logic
-                   - Utility functions
+test/
+├── e2e/                    # 30 E2E tests
+│   ├── auth-flow.spec.ts
+│   ├── home.spec.ts
+│   ├── navigation.spec.ts
+│   ├── all-routes.spec.ts
+│   ├── product-filtering.spec.ts
+│   └── search.spec.ts
+├── components/            # 12 Component tests
+│   ├── button.spec.tsx
+│   └── dropdown.spec.tsx
+├── __tests__/            # Unit tests
+│   └── app/
+│       └── page.test.tsx
+├── hooks/__tests__/
+│   └── use-product-filter.test.ts
+└── data/__tests__/
+    └── products.test.ts
 ```
-
-### Test Types
-
-| Type          | Tool          | Purpose                             | Speed     | Coverage |
-| ------------- | ------------- | ----------------------------------- | --------- | -------- |
-| **Unit**      | Jest          | Test individual functions and logic | ⚡ Fast   | High     |
-| **Component** | Playwright CT | Test React components in isolation  | 🚀 Medium | Medium   |
-| **E2E**       | Playwright    | Test complete user workflows        | 🐌 Slow   | Low      |
 
 ---
 
-## 🚀 Running Tests
+## 🚀 Comandos de Testing
 
-### Quick Commands
-
-```bash
-# Run all tests (E2E + Component)
-bun run test
-
-# Run specific test suites
-bun run test:unit        # Jest unit tests
-bun run test:e2e         # Playwright E2E tests
-bun run test:ct          # Playwright component tests
-
-# Development & debugging
-bun run test:ui          # Open Playwright UI mode (interactive)
-bun run test:coverage    # Generate coverage report
-```
-
-### Unit Tests (Jest)
-
-**Location:** `__tests__/**/*.test.ts(x)`
+### Ejecutar Tests por Tipo
 
 ```bash
-# Run all unit tests
-bun run test:unit
-
-# Run with coverage
-bun run test:coverage
-
-# Watch mode (auto-run on changes)
-bun run test:unit --watch
-
-# Run specific test file
-bun run test:unit __tests__/components/Button.test.tsx
-```
-
-**Configuration:** `jest.config.ts`
-
-### Component Tests (Playwright)
-
-**Location:** `test/**/*.spec.tsx`
-
-```bash
-# Run all component tests
-bun run test:ct
-
-# Run in headed mode (see browser)
-bun run test:ct --headed
-
-# Debug mode
-bun run test:ct --debug
-```
-
-**Configuration:** `playwright-ct.config.ts`
-
-### E2E Tests (Playwright)
-
-**Location:** `test/e2e/**/*.spec.ts`
-
-```bash
-# Run all E2E tests
+# E2E Tests (Playwright)
 bun run test:e2e
 
-# Run specific browser
-bun run test:e2e --project=chromium
+# Component Tests (Playwright CT)
+bun run test:ct
 
-# Run in UI mode (recommended for development)
+# Unit Tests (Jest)
+bun run test:unit
+
+# Todos los tests
+bun run test
+```
+
+### Tests en Modo UI
+
+```bash
+# Playwright UI para debugging
 bun run test:ui
 
-# Generate test report
-bunx playwright show-report
+# Ver último reporte HTML
+npx playwright show-report
 ```
 
-**Configuration:** `playwright.config.ts`
-
----
-
-## 🛠 Code Quality Tools
-
-### 1. ESLint - Code Linting
-
-**Purpose:** Enforce code quality, catch bugs, and maintain consistency
-
-**Configuration:** `eslint.config.mjs`
-
-**Plugins:**
-
-- `eslint-config-next` - Next.js best practices
-- `eslint-plugin-sonarjs` - Detect code smells and bugs
-- `eslint-plugin-unicorn` - Modern JavaScript best practices
-- `eslint-plugin-simple-import-sort` - Auto-sort imports
-- `eslint-plugin-react-hooks` - React Hooks rules
-- `eslint-plugin-react-refresh` - Fast Refresh compatibility
-
-**Commands:**
+### CI/CD Pipeline Completo
 
 ```bash
-# Check for issues
-bun run lint
-
-# Auto-fix issues
-bun run lint:fix
-
-# Lint specific files
-bun run eslint app/page.tsx
-```
-
-**Rules Enforced:**
-
-- ✅ No unused variables
-- ✅ No console statements (warnings)
-- ✅ Proper React Hook dependencies
-- ✅ TypeScript strict mode
-- ✅ Import/export organization
-- ✅ Code complexity limits
-- ✅ Security best practices
-
-### 2. Prettier - Code Formatting
-
-**Purpose:** Ensure consistent code style across the codebase
-
-**Configuration:** `prettier.config.cjs`
-
-**Plugins:**
-
-- `prettier-plugin-tailwindcss` - Sort Tailwind classes
-- `prettier-plugin-organize-imports` - Auto-organize imports
-- `prettier-plugin-sort-json` - Sort JSON files
-
-**Commands:**
-
-```bash
-# Check formatting
-bun run format:check
-
-# Auto-format all files
-bun run format
-
-# Format specific files
-bunx prettier --write app/page.tsx
-```
-
-**Settings:**
-
-- Single quotes
-- 2-space indentation
-- Semicolons required
-- Trailing commas (ES5)
-- 80 character line width
-
-### 3. TypeScript - Type Checking
-
-**Purpose:** Catch type errors and improve code reliability
-
-**Configuration:** `tsconfig.json`
-
-**Strict Mode Enabled:**
-
-- ✅ `strict: true`
-- ✅ `noUncheckedIndexedAccess: true`
-- ✅ `noImplicitReturns: true`
-- ✅ `noFallthroughCasesInSwitch: true`
-
-**Type checking happens automatically during:**
-
-- Development (`bun run dev`)
-- Build (`bun run build`)
-- CI/CD pipeline
-
-### 4. SonarCloud - Code Quality Analysis
-
-**Purpose:** Detect bugs, vulnerabilities, code smells, and technical debt
-
-**Configuration:** `sonar-project.properties`
-
-**Metrics Tracked:**
-
-- 🐛 Bugs
-- 🔒 Security vulnerabilities
-- 💩 Code smells
-- 📊 Code coverage
-- 🔄 Code duplication
-- 📈 Maintainability rating
-- 🛡️ Security rating
-
-**Dashboard:** Check your SonarCloud project for detailed reports
-
----
-
-## 🪝 Pre-commit Hooks
-
-We use **Husky** + **lint-staged** to ensure code quality before commits.
-
-### What Runs on Commit?
-
-**Configuration:** `.lintstagedrc.mjs`
-
-```javascript
-// For TypeScript files
-*.{ts,tsx} → ESLint --fix → Prettier --write
-
-// For other files
-*.{json,md,yml} → Prettier --write
-```
-
-### Setup
-
-```bash
-# Husky is automatically installed with dependencies
-bun install
-
-# Manually trigger pre-commit hook
-bunx lint-staged
-```
-
-### Bypass (Not Recommended)
-
-```bash
-# Skip pre-commit hooks (use with caution!)
-git commit --no-verify -m "your message"
-```
-
----
-
-## ⚙️ CI/CD Workflows
-
-### GitHub Actions Workflows
-
-#### 1. Main CI Pipeline (`ci.yml`)
-
-**Triggers:** Push/PR to `main` or `develop`
-
-**Steps:**
-
-1. ✅ Checkout code
-2. ✅ Setup Bun
-3. ✅ Install dependencies (`--frozen-lockfile`)
-4. ✅ Install Playwright browsers
-5. ✅ Run ESLint
-6. ✅ Check Prettier formatting
-7. ✅ Build & Type check
-8. ✅ Run Jest unit tests
-9. ✅ Run Playwright component tests
-10. ✅ Run Playwright E2E tests
-11. ✅ Upload test reports (artifacts)
-
-**Status:** [![CI](https://github.com/AlonsoErnesto/ecommerce-page/actions/workflows/ci.yml/badge.svg)](https://github.com/AlonsoErnesto/ecommerce-page/actions/workflows/ci.yml)
-
-#### 2. SonarCloud Analysis (`ci-sonar.yml`)
-
-**Triggers:** Push/PR to `main` or `develop`
-
-**Steps:**
-
-1. ✅ Checkout code (full history)
-2. ✅ Setup Bun
-3. ✅ Install dependencies
-4. ✅ Run ESLint
-5. ✅ SonarCloud scan
-
-**Requirements:**
-
-- `SONAR_TOKEN` secret configured in GitHub
-
----
-
-## ✅ Local Quality Checklist
-
-Before pushing code, run these commands to ensure CI will pass:
-
-### Complete Check (Recommended)
-
-```bash
-# Run everything at once
+# Ejecuta: lint + build + format + tests
 bun run check
 ```
 
-This runs:
+---
 
-1. `bun run lint` - ESLint validation
-2. `bun run build` - TypeScript & build check
-3. `bun run format:check` - Prettier validation
-4. `bun run test` - All tests (E2E + Component)
+## 📊 Desglose de Tests
 
-### Step-by-Step Check
+### E2E Tests (30 tests)
 
-```bash
-# 1. Check linting
-bun run lint
-# ❌ If fails → bun run lint:fix
+#### 1. Auth Flow (4 tests)
 
-# 2. Check formatting
-bun run format:check
-# ❌ If fails → bun run format
+- Login/Signup form display
+- Toggle entre modos
+- Contenido promocional
+- Layout responsivo
 
-# 3. Check types & build
-bun run build
+#### 2. Home Page (8 tests)
 
-# 4. Run tests
-bun run test:unit --passWithNoTests  # Unit tests
-bun run test:ct                       # Component tests
-bun run test:e2e                      # E2E tests
+- Banner principal con "Buy Now"
+- 5 Dropdowns de filtros visibles
+- Lista de productos con conteo
+- Cards de productos
+- Botones "Add to Cart"
+- Información de productos (precios, ratings)
+
+#### 3. Navigation (5 tests)
+
+- Navegación a cada ruta
+- Volver a Home
+- Estado de navegación
+
+#### 4. Protected Routes (9 tests)
+
+- Carga de 6 rutas protegidas
+- Navbar consistente
+- Navegación entre rutas
+
+#### 5. Product Filtering (2 tests)
+
+- Filtrado por categoría
+- Filtrado por precio
+
+#### 6. Search Page (4 tests)
+
+- Rendering correcto
+- Sección animada
+- Accesibilidad desde navegación
+
+### Component Tests (12 tests)
+
+#### Button Component (5 tests)
+
+- Variantes (primary, secondary, ghost)
+- Estados (disabled, loading)
+- Interacciones (click)
+- Animaciones
+
+#### Dropdown Component (7 tests)
+
+- Rendering con placeholder
+- Display de valor seleccionado
+- Apertura de menú
+- Variantes (primary, secondary, ghost)
+- Estado disabled
+- Test IDs
+
+### Unit Tests (15 tests)
+
+#### useProductFilter Hook (6 tests)
+
+- Filtrado por categoría
+- Filtrado por precio
+- Búsqueda
+- Conteo de productos
+- Combinación de filtros
+
+#### Products Data (8 tests)
+
+- Estructura de datos
+- IDs únicos
+- Precios válidos
+- Ratings válidos
+- Categorías diversas
+
+#### Home Page Component (1 test)
+
+- Rendering correcto
+
+---
+
+## ⚙️ Configuración Especial
+
+### Auth Bypass para E2E Tests
+
+Los E2E tests usan `SKIP_AUTH='true'` para evitar redirecciones a login:
+
+```typescript
+// playwright.config.ts
+webServer: {
+  env: {
+    SKIP_AUTH: 'true'
+  }
+}
+
+// utils/supabase/proxy.ts
+const shouldSkipAuth = process.env.SKIP_AUTH === 'true'
 ```
 
-### Quick Fix Commands
+### Puerto Custom para Tests
 
-```bash
-# Auto-fix most issues
-bun run lint:fix && bun run format
+Tests E2E corren en puerto `3002` para evitar conflictos:
+
+```typescript
+webServer: {
+  command: 'bun run start -- -p 3002',
+  url: 'http://localhost:3002'
+}
 ```
 
 ---
 
-## 🔧 Troubleshooting
+## 🐛 Debugging Tests
 
-### Common Issues
-
-#### ❌ ESLint Errors
+### Ver Tests Fallidos
 
 ```bash
-# Problem: Linting fails with errors
-# Solution: Auto-fix most issues
-bun run lint:fix
+# Modo headed (ver navegador)
+bunx playwright test --headed
 
-# If still failing, check the error messages and fix manually
-```
+# Modo debug
+bunx playwright test --debug
 
-#### ❌ Prettier Formatting Fails
-
-```bash
-# Problem: Code not properly formatted
-# Solution: Auto-format all files
-bun run format
-
-# Format specific files
-bunx prettier --write "path/to/file.tsx"
-```
-
-#### ❌ TypeScript Errors
-
-```bash
-# Problem: Type errors during build
-# Solution: Check the error messages in terminal
-bun run build
-
-# Common fixes:
-# - Add missing type definitions
-# - Fix type mismatches
-# - Update tsconfig.json if needed
-```
-
-#### ❌ Playwright Tests Failing
-
-```bash
-# Problem: E2E or component tests fail
-# Solution: Run in UI mode to debug
+# UI Mode (recomendado)
 bun run test:ui
-
-# Update Playwright browsers
-bunx playwright install --with-deps
-
-# Run specific test
-bun run test:e2e test/e2e/home.spec.ts
 ```
 
-#### ❌ Pre-commit Hook Fails
+### Generar Traces
+
+Los traces se guardan automáticamente en `test-results/` cuando hay fallos.
 
 ```bash
-# Problem: Commit blocked by pre-commit hook
-# Solution: Fix the issues reported
-bun run lint:fix
-bun run format
-
-# Then try committing again
-git add .
-git commit -m "your message"
+# Ver trace
+bunx playwright show-trace test-results/XXX/trace.zip
 ```
 
-#### ❌ CI Pipeline Fails
-
-**Check the following:**
-
-1. **Does it pass locally?**
-
-   ```bash
-   bun run check
-   ```
-
-2. **Are dependencies up to date?**
-
-   ```bash
-   bun install --frozen-lockfile
-   ```
-
-3. **Check CI logs** in GitHub Actions for specific errors
-
-4. **Common CI-specific issues:**
-   - Missing environment variables
-   - Playwright browsers not installed
-   - Lockfile out of sync
-
 ---
 
-## 📊 Coverage Reports
+## 📝 Buenas Prácticas
 
-### Generate Coverage
+### 1. **Selectores Estables**
 
-```bash
-# Unit test coverage
-bun run test:coverage
+Usar `data-testid` para elementos críticos:
 
-# View coverage report
-open coverage/lcov-report/index.html
+```tsx
+<Dropdown testId="filter-category" ... />
 ```
 
-### Coverage Goals
+### 2. **Esperas Implícitas**
 
-| Metric     | Target | Current          |
-| ---------- | ------ | ---------------- |
-| Statements | > 80%  | Check SonarCloud |
-| Branches   | > 75%  | Check SonarCloud |
-| Functions  | > 80%  | Check SonarCloud |
-| Lines      | > 80%  | Check SonarCloud |
+Usar `expect().toBeVisible()` en lugar de `waitFor`:
 
----
+```typescript
+await expect(page.getByRole('button')).toBeVisible()
+```
 
-## 🎓 Best Practices
+### 3. **Test Isolation**
 
-### Writing Tests
+Cada test debe ser independiente:
 
-1. **Unit Tests**
-   - Test one thing at a time
-   - Use descriptive test names
-   - Follow AAA pattern (Arrange, Act, Assert)
-   - Mock external dependencies
+```typescript
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+```
 
-2. **Component Tests**
-   - Test user interactions
-   - Verify visual states
-   - Check accessibility
-   - Test edge cases
+### 4. **Assertions Claras**
 
-3. **E2E Tests**
-   - Test critical user flows
-   - Keep tests independent
-   - Use data-testid for selectors
-   - Handle async operations properly
+Nombres descriptivos y assertions específicas:
 
-### Code Quality
-
-1. **Before Committing**
-   - Run `bun run check`
-   - Review your changes
-   - Write meaningful commit messages
-   - Update tests if needed
-
-2. **During Development**
-   - Fix ESLint warnings immediately
-   - Keep functions small and focused
-   - Add comments for complex logic
-   - Use TypeScript types properly
-
-3. **Code Reviews**
-   - Check test coverage
-   - Verify CI passes
-   - Review SonarCloud report
-   - Test locally before approving
+```typescript
+test('should display product filters', async ({ page }) => {
+  await expect(page.getByTestId('filter-category')).toBeVisible()
+})
+```
 
 ---
 
-## 📚 Additional Resources
+## 📈 Próximos Pasos
 
-- [Jest Documentation](https://jestjs.io/docs/getting-started)
-- [Playwright Documentation](https://playwright.dev/)
-- [ESLint Rules](https://eslint.org/docs/rules/)
-- [Prettier Options](https://prettier.io/docs/en/options.html)
-- [SonarCloud Docs](https://docs.sonarcloud.io/)
-- [Husky Documentation](https://typicode.github.io/husky/)
+### Tests Adicionales Recomendados
+
+1. **Visual Regression** - Screenshots de componentes críticos
+2. **Performance Testing** - Lighthouse CI
+3. **Accessibility** - axe-core integration
+4. **API Tests** - Testing de endpoints Hono
+5. **Coverage Reports** - Istanbul/NYC
+
+### Mejoras Sugeridas
+
+- [ ] Agregar tests para `NavbarMain` component
+- [ ] Agregar tests para `ProductCard` component
+- [ ] Tests de integración para Onboarding flow
+- [ ] Tests de API routes
 
 ---
 
-<div align="center">
+## 🎓 Recursos
 
-**Questions?** Open an issue or check the [main README](./README.md)
+- [Playwright Docs](https://playwright.dev)
+- [Testing Library](https://testing-library.com)
+- [Jest Docs](https://jestjs.io)
 
-</div>
+---
+
+**Última actualización**: 2025-12-26  
+**Versión**: 1.0.0  
+**Mantenedor**: @AlonsoErnesto

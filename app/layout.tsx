@@ -2,9 +2,6 @@ import './globals.css'
 
 import { Geist, Geist_Mono } from 'next/font/google'
 
-import { PageTransition } from '@/components/layout/page-transition'
-import { NavbarMain } from '@/layout/navbar-main'
-
 export { metadata } from './shared-metadata'
 
 const geistSans = Geist({
@@ -17,6 +14,8 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
+import QueryProvider from '@/providers/query-provider'
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -25,8 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <NavbarMain />
-        <PageTransition>{children}</PageTransition>
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   )

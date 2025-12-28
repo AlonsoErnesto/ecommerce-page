@@ -48,6 +48,7 @@ export default defineConfig([
 
   // React hooks y refresh
   {
+    files: ['**/*.tsx', '**/*.ts'],
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
@@ -56,6 +57,12 @@ export default defineConfig([
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+    },
+  },
+  {
+    files: ['**/layout.tsx', '**/page.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 
@@ -79,6 +86,7 @@ export default defineConfig([
       '.lintstagedrc.mjs',
       '.husky',
       'playwright/.cache/**',
+      'playwright-report/**',
       'test-results/**',
     ],
   },
