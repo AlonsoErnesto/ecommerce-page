@@ -58,7 +58,7 @@ export function RadioGroup<T>({
               )
             }}
           >
-            {({ checked, active }) => (
+            {({ checked }) => (
               <>
                 {type === 'color-swatch' ? (
                   <>
