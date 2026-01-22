@@ -16,7 +16,7 @@ const colors = [
 
 export function CustomizationPanel() {
   const [enabled, setEnabled] = useState(true)
-  const [selectedColor, setSelectedColor] = useState(colors[0])
+  const [selectedColor, setSelectedColor] = useState(colors[0].value)
 
   return (
     <Card className="h-full flex flex-col justify-between border-border/50 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm transition-all duration-300 hover:shadow-md">

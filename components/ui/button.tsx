@@ -6,7 +6,7 @@ import { ReactNode } from 'react'
 type ButtonProperties = {
   children?: ReactNode
   className?: string
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'outline'
   size?: 'sm' | 'md' | 'lg' | 'full'
   rounded?: 'sm' | 'md' | 'lg' | 'full'
   iconLeft?: ReactNode
@@ -41,6 +41,11 @@ export function Button({
     secondary:
       'bg-gray-100 text-gray-800 border border-gray-300 ' +
       'hover:bg-gray-200 hover:scale-[1.01] ' +
+      'focus-visible:ring-gray-400',
+
+    outline:
+      'bg-transparent text-gray-800 border border-gray-300 ' +
+      'hover:bg-gray-50 hover:scale-[1.01] ' +
       'focus-visible:ring-gray-400',
 
     ghost:

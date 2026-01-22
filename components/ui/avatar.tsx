@@ -6,7 +6,7 @@ interface AvatarProperties {
   fallback?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
   className?: string
-  rounded: string
+  rounded?: string
 }
 
 const sizes = {
@@ -16,7 +16,14 @@ const sizes = {
   xl: 'h-18 w-18 text-xl',
 }
 
-export function Avatar({ src, alt, fallback, size = 'md', className = '', rounded }: AvatarProperties) {
+export function Avatar({
+  src,
+  alt,
+  fallback,
+  size = 'md',
+  className = '',
+  rounded = 'rounded-full',
+}: AvatarProperties) {
   const sizeClasses = sizes[size]
 
   return (
