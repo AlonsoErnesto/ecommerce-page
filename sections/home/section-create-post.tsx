@@ -1,4 +1,4 @@
-import InputCreatePost from '@/components/section/home/create-post/input-create-post'
+import InputCreatePost from '@/components/section/profile/home/create-post/input-create-post'
 
 export default function SectionCreatePost() {
   return (

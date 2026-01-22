@@ -42,12 +42,12 @@ export const NavbarMain = () => {
         className="
         flex items-center justify-center 
         w-full h-full 
-        bg-neutral-900/90 backdrop-blur-md border border-neutral-700/50 
+        bg-white/90 backdrop-blur-md border border-gray-300/50 
         pointer-events-auto
         /* Mobile: Rounded & Shadow */
-        rounded-3xl shadow-2xl shadow-black/50
+        rounded-3xl shadow-lg
         /* Desktop: Full Height Sidebar */
-        md:h-screen md:w-full md:rounded-none md:shadow-none md:border-none md:border-r md:border-neutral-700 md:bg-neutral-900
+        md:h-screen md:w-full md:rounded-none md:shadow-xl md:border-none md:border-r md:border-gray-300 md:bg-white dark:md:bg-neutral-900
         md:-mt-24 md:pt-24 md:items-start
       "
       >

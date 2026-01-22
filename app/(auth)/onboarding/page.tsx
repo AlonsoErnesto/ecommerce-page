@@ -135,10 +135,11 @@ export default function OnboardingPage() {
 
           <div className="grid grid-cols-2 gap-6 w-full max-w-2xl mb-12">
             {options.map((option) => (
-              <div
+              <button
                 key={option.id}
+                type="button"
                 onClick={() => setSelectedRole(option.id as 'vendedor' | 'cliente')}
-                className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer group flex flex-col items-start ${
+                className={`relative p-6 rounded-2xl border-2 transition-all cursor-pointer group flex flex-col items-start w-full text-left ${
                   selectedRole === option.id
                     ? 'border-zinc-900 bg-zinc-50 ring-4 ring-zinc-900/5 shadow-sm'
                     : 'border-zinc-100 hover:border-zinc-200 bg-white'
@@ -166,7 +167,7 @@ export default function OnboardingPage() {
 
                 <h3 className="text-lg font-bold text-zinc-900 mb-1">{option.title}</h3>
                 <p className="text-sm text-zinc-500 leading-relaxed text-left">{option.description}</p>
-              </div>
+              </button>
             ))}
           </div>
 

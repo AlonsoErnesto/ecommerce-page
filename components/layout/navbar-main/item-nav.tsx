@@ -24,7 +24,7 @@ export const ItemNav = ({ item }: { item: ItemNavType }) => {
   return (
     <button
       aria-label={item.name}
-      className="relative flex flex-col items-center justify-center h-12"
+      className="relative flex flex-col items-center justify-center h-12 text-gray-800 dark:text-gray-300"
       onClick={() => router.push(item.href)}
     >
       <Suspense fallback={<Loader2 size={27} className="animate-spin" />}>

@@ -31,6 +31,9 @@ jobs:
       - name: Prettier
         run: bunx prettier . --check
 
+      - name: Generate Prisma Client
+        run: bunx prisma generate
+
       - name: Build & Type Check
         run: bun run build
         env:

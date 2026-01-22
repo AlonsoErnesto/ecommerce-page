@@ -5,10 +5,10 @@
 **A modern, high-performance Next.js application built with cutting-edge technologies**
 
 [![CI](https://github.com/AlonsoErnesto/ecommerce-page/actions/workflows/ci.yml/badge.svg)](https://github.com/AlonsoErnesto/ecommerce-page/actions/workflows/ci.yml)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=YOUR_PROJECT_KEY&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=YOUR_PROJECT_KEY)
-[![Code Coverage](https://sonarcloud.io/api/project_badges/measure?project=YOUR_PROJECT_KEY&metric=coverage)](https://sonarcloud.io/summary/new_code?id=YOUR_PROJECT_KEY)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=YOUR_PROJECT_KEY&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=YOUR_PROJECT_KEY)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=YOUR_PROJECT_KEY&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=YOUR_PROJECT_KEY)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=AlonsoErnesto_ecommerce-page&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=AlonsoErnesto_ecommerce-page)
+[![Code Coverage](https://sonarcloud.io/api/project_badges/measure?project=AlonsoErnesto_ecommerce-page&metric=coverage)](https://sonarcloud.io/summary/new_code?id=AlonsoErnesto_ecommerce-page)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=AlonsoErnesto_ecommerce-page&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=AlonsoErnesto_ecommerce-page)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=AlonsoErnesto_ecommerce-page&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=AlonsoErnesto_ecommerce-page)
 
 [Features](#-features) • [Tech Stack](#-tech-stack) • [Getting Started](#-getting-started) • [Development](#-development) • [Testing](./TESTING.md)
 
